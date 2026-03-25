@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Fetcher</title>
+</head>
+<body>
+    <h1>Current Time</h1>
+    <p id="time">Loading...</p>
+
+    <script>
+        fetch('/time')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('time').textContent = data.time;
+            })
+            .catch(error => {
+                console.error('Error fetching time:', error);
+                document.getElementById('time').textContent = 'Error loading time';
+            });
+    </script>
+</body>
+</html>
